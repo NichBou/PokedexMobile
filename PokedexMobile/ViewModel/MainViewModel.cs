@@ -27,6 +27,9 @@ namespace PokedexMobile.ViewModel
         ObservableCollection<PokemonJsonModel> items;
 
         [ObservableProperty]
+        ObservableCollection<PokemonJsonModel> displayItems;
+
+        [ObservableProperty]
         string search;
 
         [ObservableProperty]

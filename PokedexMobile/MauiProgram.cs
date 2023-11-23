@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using CommunityToolkit.Maui;
 using PokedexMobile.ViewModel;
-using System.Security.Principal;
 
 namespace PokedexMobile
 {
@@ -11,6 +11,7 @@ namespace PokedexMobile
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkit()
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -18,7 +19,7 @@ namespace PokedexMobile
                 });
 
 #if DEBUG
-		builder.Logging.AddDebug();
+    		builder.Logging.AddDebug();
 #endif
 
             builder.Services.AddSingleton<MainPage>();

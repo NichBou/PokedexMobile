@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.7.34024.191
+VisualStudioVersion = 17.8.34316.72
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PokedexMobile", "PokedexMobile\PokedexMobile.csproj", "{BAE25C24-16A9-40F6-B859-7CA44A20711E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PokedexMobile", "PokedexMobile\PokedexMobile.csproj", "{45C2310B-3CB3-4575-BF1C-E03053DEE921}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,17 +11,17 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{BAE25C24-16A9-40F6-B859-7CA44A20711E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BAE25C24-16A9-40F6-B859-7CA44A20711E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BAE25C24-16A9-40F6-B859-7CA44A20711E}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{BAE25C24-16A9-40F6-B859-7CA44A20711E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BAE25C24-16A9-40F6-B859-7CA44A20711E}.Release|Any CPU.Build.0 = Release|Any CPU
-		{BAE25C24-16A9-40F6-B859-7CA44A20711E}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{45C2310B-3CB3-4575-BF1C-E03053DEE921}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45C2310B-3CB3-4575-BF1C-E03053DEE921}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45C2310B-3CB3-4575-BF1C-E03053DEE921}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{45C2310B-3CB3-4575-BF1C-E03053DEE921}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45C2310B-3CB3-4575-BF1C-E03053DEE921}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45C2310B-3CB3-4575-BF1C-E03053DEE921}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {05ECB994-997A-4E23-8742-0E3B0FA13852}
+		SolutionGuid = {BCEB82E1-6BA7-4B90-B5E2-14A4DAA70631}
 	EndGlobalSection
 EndGlobal

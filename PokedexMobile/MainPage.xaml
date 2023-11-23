@@ -7,6 +7,12 @@
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:DataType="viewmodel:MainViewModel">
 
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <toolkit:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
     <Grid RowDefinitions="100, Auto, *"
           ColumnDefinitions=".75*, .25*"
           Padding="10"
@@ -27,12 +33,12 @@
 
         <RefreshView Command="{Binding RefreshDataCommand}" IsRefreshing="{Binding IsRefreshing}" Grid.Row="2" 
 Grid.ColumnSpan="2" >
-        <CollectionView 
+            <CollectionView 
             ItemsSource="{Binding Items}"
             SelectionMode="None">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Grid Padding="0,5" MaximumHeightRequest="120" >
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="0,5" MaximumHeightRequest="120" >
                             <Frame>
                                 <Frame.GestureRecognizers>
                                     <TapGestureRecognizer 
@@ -50,15 +56,14 @@ Grid.ColumnSpan="2" >
                                 </Grid>
                             </Frame>
                         </Grid>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-            <CollectionView.Footer>
-                <StackLayout BackgroundColor="LightGray">
-                    <ActivityIndicator IsVisible="{Binding IsLoading}" />
-                    <Button Text="load more" Command="{Binding LoadDataCommand}" />
-                </StackLayout>
-            </CollectionView.Footer>
-        </CollectionView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.Footer>
+                    <StackLayout BackgroundColor="LightGray">
+                        <Button Text="load more" Command="{Binding LoadDataCommand}" IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}" />
+                    </StackLayout>
+                </CollectionView.Footer>
+            </CollectionView>
         </RefreshView>
 
     </Grid>
