@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PokedexMobile.MainPage"
+             xmlns:viewmodel="clr-namespace:PokedexMobile.ViewModel"
+             xmlns:jsonmodel="clr-namespace:PokedexMobile.JsonModel"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:DataType="viewmodel:MainViewModel">
+
+    <Grid RowDefinitions="100, Auto, *"
+          ColumnDefinitions=".75*, .25*"
+          Padding="10"
+          RowSpacing="10"
+          ColumnSpacing="10">
+
+        <Image Grid.ColumnSpan="2"
+               Grid.Row="0"
+               Source="Pokedex.png"
+               BackgroundColor="Transparent"/>
+
+        <Entry Placeholder="Name, Nr..."
+               Grid.Row="1" />
+
+        <Button Text="Search"
+                Grid.Row="1"
+                Grid.Column="1" />
+
+        <RefreshView Command="{Binding RefreshDataCommand}" IsRefreshing="{Binding IsRefreshing}" Grid.Row="2" 
+Grid.ColumnSpan="2" >
+        <CollectionView 
+            ItemsSource="{Binding Items}"
+            SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,5" MaximumHeightRequest="120" >
+                            <Frame>
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:MainViewModel}}, Path=TapCommand}"
+                                        CommandParameter="{Binding .}" />
+                                </Frame.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto, Auto, .50*, .10*"  >
+                                    <Label Text="{Binding Source={RelativeSource AncestorType={x:Type jsonmodel:PokemonJsonModel}}, Path=Id}"
+                                        FontSize="24" VerticalOptions="Center" Grid.Column="0" />
+                                    <Image Source="{Binding Source={RelativeSource AncestorType={x:Type jsonmodel:PokemonJsonModel}}, Path=Sprites.FrontDefault }"
+                                           Grid.Column="1"  />
+                                    <Label Text="{Binding Source={RelativeSource AncestorType={x:Type jsonmodel:PokemonJsonModel}}, Path=Name}"
+                                        FontSize="24" VerticalOptions="Center" Grid.Column="2" />
+                                    <CheckBox Grid.Column="3" HorizontalOptions="End" />
+                                </Grid>
+                            </Frame>
+                        </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <StackLayout BackgroundColor="LightGray">
+                    <ActivityIndicator IsVisible="{Binding IsLoading}" />
+                    <Button Text="load more" Command="{Binding LoadDataCommand}" />
+                </StackLayout>
+            </CollectionView.Footer>
+        </CollectionView>
+        </RefreshView>
+
+    </Grid>
+
+</ContentPage>

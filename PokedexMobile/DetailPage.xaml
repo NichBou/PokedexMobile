@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PokedexMobile.DetailPage"
+             xmlns:viewmodel="clr-namespace:PokedexMobile.ViewModel"
+             x:DataType="viewmodel:DetailViewModel"
+             Title="DetailPage">
+    <StackLayout
+        Orientation="Vertical"
+        VerticalOptions="StartAndExpand"
+        HorizontalOptions="FillAndExpand">
+        <Label 
+            Text="{Binding Model.Name}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Fill"
+            HorizontalTextAlignment="Center"
+            FontSize="40"
+            BackgroundColor="AliceBlue" />
+
+        <StackLayout Orientation="Horizontal">
+            
+        </StackLayout>
+
+        <ScrollView VerticalOptions="FillAndExpand">
+            <StackLayout Orientation="Vertical" >
+                <Image Source="{Binding Model.Sprites.FrontDefault}" Margin="60" BackgroundColor="AliceBlue" />
+
+                <Label
+                    VerticalOptions="Center"
+                    Margin="55,0,0,0">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Nr: " FontSize="20" />
+                            <Span Text="{Binding Model.Id}" FontSize="20" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Label
+                    VerticalOptions="Center"
+                    Margin="55,0,0,0">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Height: " FontSize="20" />
+                            <Span Text="{Binding Model.Height}" FontSize="20" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Label
+                    VerticalOptions="Center"
+                    Margin="55,0,0,0">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Weight: " FontSize="20" />
+                            <Span Text="{Binding Model.Weight}" FontSize="20" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </StackLayout>
+        </ScrollView>
+    </StackLayout>
+</ContentPage>

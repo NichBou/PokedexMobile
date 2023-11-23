@@ -1,0 +1,21 @@
+
+[X] ListView mit Bilder
+Auswahl aus Listview bring details view
+Favorites
+
+listview:
+	Suchen
+	Sortieren
+	Filtern
+
+pokemon comparisons
+save list with sqlite
+
+localization
+
+Code Comments & Documentation
+
+dynamic loading
+activity indicator
+pull-to-refresh
+
